@@ -1389,11 +1389,15 @@ class TrainFinetuneRecipeForNextTokenPrediction(BaseRecipe):
                     pp_loss_fn.cu_seqlens = cu_seqlens
                     pp_loss_fn.is_packed = mtp_is_packed or mtp_seq_idx is not None
                 if is_train:
+                    from nemo_automodel.components.distributed.pipelining import _stall_diag
+
+                    _stall_diag.arm(self.pp.info.schedule)
                     # Use step for training (forward + backward)
                     if self.pp.info.has_first_stage:
                         self.pp.info.schedule.step(input_ids, target=targets, losses=losses, **batch_filtered)
                     else:
                         self.pp.info.schedule.step(target=targets, losses=losses, **batch_filtered)
+                    _stall_diag.disarm()
                 else:
                     # Use eval for validation (forward only, no backward)
                     if self.pp.info.has_first_stage:
