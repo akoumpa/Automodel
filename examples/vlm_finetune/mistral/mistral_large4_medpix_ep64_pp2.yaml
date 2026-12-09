@@ -137,7 +137,7 @@ ci:
   recipe_owner: snowmanwwg
   cluster_tag: gb200
   nodes: 32
-  time: "04:00:00"
+  time: "02:45:00"
   # A GBS-2048 step takes ~10.7 min, so the default 50 steps cannot finish in 4 h.
   max_steps: 10
   env_vars:
