@@ -110,6 +110,3 @@ ci:
   recipe_owner: HuiyingLi
   time: "01:00:00"
   nodes: 1
-  env_vars:
-    # Step 1 ran out of memory on H100 when a 66 MiB request failed with 9.5 GiB reserved but unallocated.
-    PYTORCH_CUDA_ALLOC_CONF: "expandable_segments:True"
