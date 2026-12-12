@@ -156,5 +156,8 @@ ci:
   nodes: 9
   time: "01:00:00"
   max_steps: 5
+  env_vars:
+    # Share FLA convolution autotuning results across the eight GPUs on each node.
+    TRITON_CACHE_DIR: /tmp/automodel-triton-$SLURM_JOB_ID
   perf_testing:
     schedule: nightly
