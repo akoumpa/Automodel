@@ -72,6 +72,7 @@ Full-length mock sequences with no padding. The linked one-node Llama3 70B and t
 
 - Full-length mock sequences with balanced Mixture-of-Experts (MoE) routing.
 - Nemotron V3 Super trains its multi-token-prediction (MTP) head and its Mamba mixers. The earlier 4,497 tokens/sec/GPU predates the MTP head and was measured while the Mamba mixers stayed at zero on the random-init path.
+- The Nemotron V3 Nano result predates the fix to random initialization. Its Mamba mixers produced zero outputs and received zero gradients in that workload. [Mamba initialization fix](https://github.com/NVIDIA-NeMo/Automodel/pull/4920)
 - Qwen3.8-Flash-Next uses 20 warmup and 30 measured steps and reports the label-token rate. TFLOPs are derived from Model FLOPs Utilization (MFU).
 
 ### NVIDIA GB200 with BF16 Precision
